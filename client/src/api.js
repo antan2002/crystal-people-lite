@@ -1,4 +1,4 @@
-const API_BASE = import.meta.env.VITE_API_URL || "";
+const API_BASE = import.meta.env.VITE_API_URL || "https://crystal-people-lite-sz7p.onrender.com";
 
 export async function getEmployees() {
   const res = await fetch(`${API_BASE}/api/employees`);
