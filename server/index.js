@@ -15,7 +15,23 @@ const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const app = express();
 const PORT = Number(process.env.PORT || 4000);
 
-app.use(cors({ origin: process.env.CLIENT_ORIGIN || true }));
+const allowedOrigins = [
+  "http://localhost:5173",
+  "https://crystal-people-frontend.onrender.com",
+  "https://crystal-people-lite-sz7p.onrender.com",
+];
+
+app.use(
+  cors({
+    origin: (origin, callback) => {
+      if (!origin || allowedOrigins.includes(origin)) {
+        return callback(null, true);
+      }
+      return callback(null, false);
+    },
+    credentials: true,
+  })
+);
 app.use(express.json());
 
 // Health check
