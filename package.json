@@ -1,26 +1,15 @@
 {
-  "name": "crystal-people",
-  "version": "0.1.0",
+  "name": "crystal-people-lite",
+  "version": "1.0.0",
   "private": true,
+  "description": "Crystal Group — Monthly Performance Check-In Tool (React.js + Node.js + Supabase + Free AI API)",
   "scripts": {
-    "dev": "next dev",
-    "build": "next build",
-    "start": "next start",
-    "lint": "eslint"
-  },
-  "dependencies": {
-    "next": "16.5.3",
-    "react": "19.3.1",
-    "react-dom": "19.3.1"
+    "install:all": "npm install && npm --prefix server install && npm --prefix client install",
+    "dev": "npx concurrently -n API,WEB -c cyan,green \"npm --prefix server run dev\" \"npm --prefix client run dev\"",
+    "build": "npm --prefix client run build",
+    "start": "npm --prefix server start"
   },
   "devDependencies": {
-    "@tailwindcss/turbopack": "4.3.3",
-    "@types/node": "^20",
-    "@types/react": "^19",
-    "@types/react-dom": "^19",
-    "eslint": "^10",
-    "eslint-config-next": "16.5.3",
-    "tailwindcss": "4.3.3",
-    "typescript": "^5"
+    "concurrently": "^9.1.2"
   }
 }
